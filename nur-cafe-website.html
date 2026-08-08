@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nur Cafe &amp; Restaurant — Sopore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0908;
+    --black-2:#131110;
+    --black-3:#1c1917;
+    --oxblood:#5c0f14;
+    --red:#8a1216;
+    --red-bright:#b8232a;
+    --gold:#c8a24d;
+    --gold-soft:#e4cd94;
+    --cream:#ece4d6;
+    --cream-dim:#b8afa0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--cream);
+    font-family:'Cormorant Garamond', serif;
+    font-size:19px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Playfair Display', serif;
+    font-weight:900;
+    color:var(--cream);
+    letter-spacing:0.5px;
+  }
+  a{color:inherit;text-decoration:none;}
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:4px;
+    font-size:12.5px;
+    color:var(--gold);
+    font-weight:600;
+  }
+  .btn{
+    display:inline-block;
+    font-family:'Jost',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:13px;
+    font-weight:600;
+    padding:15px 34px;
+    border:1px solid var(--gold);
+    color:var(--cream);
+    transition:all .35s ease;
+    cursor:pointer;
+    background:transparent;
+  }
+  .btn:hover{background:var(--gold);color:var(--black);}
+  .btn.solid{background:var(--red);border-color:var(--red);}
+  .btn.solid:hover{background:var(--red-bright);border-color:var(--red-bright);color:var(--cream);}
+
+  /* ---------- Paisley signature motif ---------- */
+  .boteh{
+    width:46px;height:46px;
+    display:inline-block;
+    opacity:.9;
+  }
+  .boteh path{fill:none;stroke:var(--gold);stroke-width:1.4;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 5%;
+    background:linear-gradient(to bottom, rgba(10,9,8,.92), rgba(10,9,8,0));
+    transition:background .3s;
+  }
+  header.scrolled{background:rgba(10,9,8,.96);border-bottom:1px solid rgba(200,162,77,.2);}
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Playfair Display',serif;
+    font-weight:900;font-style:italic;
+    font-size:26px;color:var(--cream);
+  }
+  nav ul{
+    display:flex;gap:36px;list-style:none;
+    font-family:'Jost',sans-serif;
+    font-size:13.5px;letter-spacing:2px;
+    text-transform:uppercase;
+  }
+  nav a{position:relative;padding-bottom:4px;}
+  nav a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--gold);transition:width .3s;
+  }
+  nav a:hover::after{width:100%;}
+  .nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+  .nav-toggle span{width:26px;height:2px;background:var(--cream);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    height:100vh;min-height:640px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(138,18,22,.35), transparent 55%),
+      radial-gradient(ellipse at 80% 80%, rgba(92,15,20,.25), transparent 50%),
+      repeating-linear-gradient(135deg, #0a0908 0 2px, #100e0d 2px 4px),
+      var(--black);
+    overflow:hidden;
+    padding:0 24px;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(10,9,8,.2) 0%, rgba(10,9,8,.55) 70%, var(--black) 100%);
+    pointer-events:none;
+  }
+  .hero-frame{
+    position:absolute;inset:26px;
+    border:1px solid rgba(200,162,77,.35);
+    pointer-events:none;
+  }
+  .hero-content{position:relative;z-index:2;max-width:820px;}
+  .hero .boteh{margin-bottom:22px;}
+  .hero h1{
+    font-size:clamp(52px,10vw,118px);
+    font-style:italic;
+    line-height:0.95;
+    text-shadow:0 6px 40px rgba(0,0,0,.6);
+  }
+  .hero h1 span{
+    display:block;
+    font-style:normal;
+    font-family:'Jost',sans-serif;
+    font-weight:500;
+    font-size:clamp(13px,2vw,16px);
+    letter-spacing:8px;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    margin-top:18px;
+  }
+  .hero p.tag{
+    margin:26px auto 40px;
+    max-width:480px;
+    color:var(--cream-dim);
+    font-size:20px;
+    font-style:italic;
+  }
+  .hero-btns{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;}
+  .scroll-cue{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+    font-family:'Jost',sans-serif;font-size:11px;letter-spacing:3px;
+    color:var(--cream-dim);text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+  }
+  .scroll-cue::after{
+    content:'';width:1px;height:40px;background:linear-gradient(var(--gold), transparent);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+  /* ---------- SECTION shared ---------- */
+  section{padding:120px 5%;position:relative;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 64px;}
+  .section-head h2{font-size:clamp(34px,5vw,54px);font-style:italic;margin-top:14px;}
+  .divider{
+    width:70px;height:1px;background:var(--gold);margin:18px auto;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--black-2);}
+  .about-wrap{
+    max-width:1100px;margin:0 auto;
+    display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;
+  }
+  .photo-placeholder{
+    position:relative;
+    aspect-ratio:4/5;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(138,18,22,.25), transparent 60%),
+      repeating-linear-gradient(45deg, #1c1917 0 2px, #161311 2px 6px);
+    border:1px dashed rgba(200,162,77,.5);
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;
+  }
+  .photo-placeholder .ph-label{
+    font-family:'Jost',sans-serif;font-size:12px;letter-spacing:2px;
+    text-transform:uppercase;color:var(--gold-soft);padding:0 30px;
+  }
+  .about-text .eyebrow{margin-bottom:10px;display:block;}
+  .about-text p{color:var(--cream-dim);margin-top:20px;}
+
+  /* ---------- MENU ---------- */
+  .menu{background:var(--black);}
+  .menu-grid{
+    max-width:1100px;margin:0 auto;
+    display:grid;grid-template-columns:1fr 1fr;gap:70px 90px;
+  }
+  .menu-cat h3{
+    font-style:italic;font-size:27px;color:var(--gold-soft);
+    display:flex;align-items:center;gap:14px;margin-bottom:26px;
+  }
+  .menu-cat h3::after{content:'';flex:1;height:1px;background:rgba(200,162,77,.3);}
+  .menu-item{
+    display:flex;align-items:baseline;gap:8px;
+    margin-bottom:20px;
+  }
+  .menu-item .name{font-size:19px;color:var(--cream);white-space:nowrap;}
+  .menu-item .name small{
+    display:block;font-family:'Jost',sans-serif;font-size:12px;
+    color:var(--cream-dim);letter-spacing:.5px;margin-top:2px;
+  }
+  .menu-item .dots{flex:1;border-bottom:1px dotted rgba(236,228,214,.25);transform:translateY(-6px);}
+  .menu-item .price{font-family:'Jost',sans-serif;color:var(--gold);font-size:16px;white-space:nowrap;}
+  .menu-note{
+    text-align:center;color:var(--cream-dim);font-style:italic;margin-top:60px;font-size:16px;
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery{background:var(--black-2);}
+  .gallery-grid{
+    max-width:1200px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+  }
+  .gallery-grid .photo-placeholder{aspect-ratio:1/1;}
+  .gallery-grid .photo-placeholder:nth-child(1){grid-row:span 2;aspect-ratio:1/2.15;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(138,18,22,.3), transparent 55%),
+      var(--black);
+    border-top:1px solid rgba(200,162,77,.2);
+  }
+  .contact-wrap{
+    max-width:1100px;margin:0 auto;
+    display:grid;grid-template-columns:1.1fr 1fr;gap:70px;
+  }
+  .contact-info .eyebrow{display:block;margin-bottom:10px;}
+  .contact-info h2{font-size:clamp(30px,4vw,46px);font-style:italic;margin-bottom:26px;}
+  .info-row{
+    display:flex;gap:16px;margin-bottom:22px;padding-bottom:22px;
+    border-bottom:1px solid rgba(236,228,214,.1);
+  }
+  .info-row .lbl{
+    font-family:'Jost',sans-serif;text-transform:uppercase;letter-spacing:2px;
+    font-size:11.5px;color:var(--gold);min-width:110px;padding-top:3px;
+  }
+  .info-row .val{color:var(--cream-dim);}
+  form{display:flex;flex-direction:column;gap:16px;}
+  form input, form textarea{
+    background:var(--black-3);
+    border:1px solid rgba(200,162,77,.3);
+    color:var(--cream);
+    padding:15px 16px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:17px;
+  }
+  form input:focus, form textarea:focus{outline:1px solid var(--gold);}
+  form textarea{resize:vertical;min-height:110px;}
+  form label{
+    font-family:'Jost',sans-serif;font-size:11px;letter-spacing:2px;
+    text-transform:uppercase;color:var(--cream-dim);margin-bottom:-8px;
+  }
+  .map-frame{
+    margin-top:30px;border:1px solid rgba(200,162,77,.3);
+    filter:grayscale(.4) contrast(1.1);
+  }
+  .map-frame iframe{width:100%;height:230px;border:0;display:block;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--black-3);
+    padding:44px 5% 30px;
+    text-align:center;
+  }
+  footer .logo{justify-content:center;margin-bottom:14px;}
+  footer .foot-links{
+    display:flex;gap:26px;justify-content:center;
+    font-family:'Jost',sans-serif;font-size:12px;letter-spacing:2px;
+    text-transform:uppercase;color:var(--cream-dim);margin-bottom:20px;
+  }
+  footer .copy{font-family:'Jost',sans-serif;font-size:11.5px;color:#665f54;letter-spacing:1px;}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:900px){
+    .about-wrap, .contact-wrap{grid-template-columns:1fr;}
+    .menu-grid{grid-template-columns:1fr;gap:50px;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .gallery-grid .photo-placeholder:nth-child(1){grid-row:span 1;aspect-ratio:1/1;}
+  }
+  @media(max-width:720px){
+    nav{
+      position:fixed;top:0;right:0;height:100vh;width:72%;
+      background:var(--black-2);
+      display:flex;align-items:center;
+      transform:translateX(100%);transition:transform .4s ease;
+      border-left:1px solid rgba(200,162,77,.2);
+    }
+    nav.open{transform:translateX(0);}
+    nav ul{flex-direction:column;gap:28px;padding-left:40px;}
+    .nav-toggle{display:flex;}
+    section{padding:90px 6%;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="logo">
+    <svg class="boteh" viewBox="0 0 100 100"><path d="M50 12c22 6 30 26 22 46-5 12-18 18-18 30 0-12-13-18-18-30-8-20 0-40 14-46z"/><circle cx="50" cy="30" r="4" fill="var(--gold)" stroke="none"/></svg>
+    Nur
+  </div>
+  <nav id="siteNav">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-frame"></div>
+  <div class="hero-content">
+    <svg class="boteh" viewBox="0 0 100 100"><path d="M50 12c22 6 30 26 22 46-5 12-18 18-18 30 0-12-13-18-18-30-8-20 0-40 14-46z"/><circle cx="50" cy="30" r="4" fill="var(--gold)" stroke="none"/></svg>
+    <h1>Nur<span>Cafe &amp; Restaurant · Sopore, Kashmir</span></h1>
+    <p class="tag">Kahwa, wazwan &amp; warmth — served under one roof, the traditional way.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn solid">View Menu</a>
+      <a href="#contact" class="btn">Reserve / Contact Us</a>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-wrap">
+    <div class="photo-placeholder reveal">
+      <div class="ph-label">Add your restaurant photo here<br>(interior / dining hall)</div>
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">Our Story</span>
+      <h2>A table set<br>with tradition</h2>
+      <p>Nur Cafe &amp; Restaurant brings the flavours of Kashmir to Sopore — from a slow-brewed cup of kahwa in the morning to a full wazwan spread in the evening. Every dish is prepared the way it has always been made: with patience, good ingredients, and respect for the recipe.</p>
+      <p>Whether you're stopping by for coffee with friends or booking the hall for a family gathering, our kitchen and our doors are always open.</p>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="section-head reveal">
+    <span class="eyebrow">Our Menu</span>
+    <h2>What We Serve</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-cat reveal">
+      <h3>Kahwa &amp; Kashmiri Chai</h3>
+      <div class="menu-item"><span class="name">Traditional Kahwa<small>Saffron, almonds &amp; cardamom</small></span><span class="dots"></span><span class="price">₹ 60</span></div>
+      <div class="menu-item"><span class="name">Noon Chai<small>Pink salt tea</small></span><span class="dots"></span><span class="price">₹ 50</span></div>
+      <div class="menu-item"><span class="name">Sheer Chai</span><span class="dots"></span><span class="price">₹ 50</span></div>
+      <div class="menu-item"><span class="name">Black Coffee / Cappuccino</span><span class="dots"></span><span class="price">₹ 80</span></div>
+    </div>
+    <div class="menu-cat reveal">
+      <h3>Wazwan Specials</h3>
+      <div class="menu-item"><span class="name">Rista</span><span class="dots"></span><span class="price">₹ 320</span></div>
+      <div class="menu-item"><span class="name">Gushtaba</span><span class="dots"></span><span class="price">₹ 340</span></div>
+      <div class="menu-item"><span class="name">Rogan Josh</span><span class="dots"></span><span class="price">₹ 300</span></div>
+      <div class="menu-item"><span class="name">Tabak Maaz</span><span class="dots"></span><span class="price">₹ 280</span></div>
+      <div class="menu-item"><span class="name">Yakhni</span><span class="dots"></span><span class="price">₹ 290</span></div>
+    </div>
+    <div class="menu-cat reveal">
+      <h3>Grills &amp; Kebabs</h3>
+      <div class="menu-item"><span class="name">Seekh Kebab</span><span class="dots"></span><span class="price">₹ 220</span></div>
+      <div class="menu-item"><span class="name">Chicken Tikka</span><span class="dots"></span><span class="price">₹ 240</span></div>
+      <div class="menu-item"><span class="name">Grilled Fish</span><span class="dots"></span><span class="price">₹ 350</span></div>
+      <div class="menu-item"><span class="name">Cafe Pizza<small>Chicken / Veg</small></span><span class="dots"></span><span class="price">₹ 260</span></div>
+    </div>
+    <div class="menu-cat reveal">
+      <h3>Desserts &amp; More</h3>
+      <div class="menu-item"><span class="name">Phirni</span><span class="dots"></span><span class="price">₹ 90</span></div>
+      <div class="menu-item"><span class="name">Sheermal</span><span class="dots"></span><span class="price">₹ 60</span></div>
+      <div class="menu-item"><span class="name">Modur Pulav</span><span class="dots"></span><span class="price">₹ 180</span></div>
+      <div class="menu-item"><span class="name">Fruit Shake</span><span class="dots"></span><span class="price">₹ 120</span></div>
+    </div>
+  </div>
+  <p class="menu-note">* Prices are indicative — please update with your actual rates.</p>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="section-head reveal">
+    <span class="eyebrow">Gallery</span>
+    <h2>Inside Nur</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="photo-placeholder reveal"><div class="ph-label">Photo</div></div>
+    <div class="photo-placeholder reveal"><div class="ph-label">Photo</div></div>
+    <div class="photo-placeholder reveal"><div class="ph-label">Photo</div></div>
+    <div class="photo-placeholder reveal"><div class="ph-label">Photo</div></div>
+    <div class="photo-placeholder reveal"><div class="ph-label">Photo</div></div>
+    <div class="photo-placeholder reveal"><div class="ph-label">Photo</div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <span class="eyebrow">Get In Touch</span>
+      <h2>Contact Us</h2>
+      <div class="info-row"><span class="lbl">Address</span><span class="val">Nur Cafe &amp; Restaurant, Sopore, Baramulla, Jammu &amp; Kashmir 193201</span></div>
+      <div class="info-row"><span class="lbl">Phone</span><span class="val">+91 XXXXX XXXXX</span></div>
+      <div class="info-row"><span class="lbl">Hours</span><span class="val">Open Daily · 9:00 AM – 10:00 PM</span></div>
+      <div class="map-frame">
+        <iframe src="https://www.google.com/maps?q=Nur+Cafe+%26+Restaurant,+Sopore,+Jammu+and+Kashmir+193201&output=embed" loading="lazy"></iframe>
+      </div>
+    </div>
+    <div class="reveal">
+      <form onsubmit="event.preventDefault(); alert('Thank you! We will get back to you soon.');">
+        <label>Name</label>
+        <input type="text" required placeholder="Your name">
+        <label>Phone / Email</label>
+        <input type="text" required placeholder="How can we reach you?">
+        <label>Message</label>
+        <textarea placeholder="Table booking, catering enquiry, feedback..."></textarea>
+        <button type="submit" class="btn solid" style="margin-top:6px;">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo"><svg class="boteh" viewBox="0 0 100 100"><path d="M50 12c22 6 30 26 22 46-5 12-18 18-18 30 0-12-13-18-18-30-8-20 0-40 14-46z"/><circle cx="50" cy="30" r="4" fill="var(--gold)" stroke="none"/></svg>Nur</div>
+  <div class="foot-links">
+    <a href="#home">Home</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+  </div>
+  <div class="copy">© 2026 Nur Cafe &amp; Restaurant, Sopore. All rights reserved.</div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const toggle = document.getElementById('navToggle');
+  const nav = document.getElementById('siteNav');
+  toggle.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
